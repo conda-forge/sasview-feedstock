@@ -1,0 +1,14 @@
+tccbox is not packaged on conda-forge. SasView only references it from the
+PyInstaller spec (installers/sasview.spec), so drop it from the runtime
+requirements that hatch-requirements-txt turns into Requires-Dist.
+
+--- a/build_tools/requirements.txt
++++ b/build_tools/requirements.txt
+@@ -30,7 +30,6 @@
+ scipy
+ siphash24
+ superqt
+-tccbox
+ twisted
+ uncertainties
+ xhtml2pdf

@@ -1,7 +1,8 @@
 #!/bin/bash
+set -ex
 
-ls -laF
+# The GitHub archive has no git metadata for hatch-vcs to read the version from
+export SETUPTOOLS_SCM_PRETEND_VERSION="${PKG_VERSION}"
 
-$PYTHON $SRC_DIR/src/sas/qtgui/convertUI.py
-
-$PYTHON -m pip install . -vv --no-deps
+# The hatch build hooks generate the Qt UI modules and the bundled HTML docs
+$PYTHON -m pip install . -vv --no-deps --no-build-isolation
