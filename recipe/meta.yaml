@@ -12,7 +12,7 @@ source:
     - patches/0001-drop-tccbox-requirement.patch
 
 build:
-  number: 0
+  number: 1
   skip: true  # [py<312]
   # Declared so conda-build writes a relocatable launcher; pip's Windows .exe
   # hard-codes the build prefix's python.exe.
@@ -81,6 +81,7 @@ requirements:
     - pyparsing
     - pytools
     - pywin32  # [win]
+    - qt6-datavis3d
     - qtconsole
     - requests
     - sasdata
@@ -101,6 +102,7 @@ test:
     - sas.sasview
     - sas.qtgui
     - sas.qtgui.MainWindow
+    - sas.qtgui.MainWindow.GuiManager
     - sas.sascalc.calculator.ausaxs.ausaxs_sans_debye
   commands:
     - pip check
