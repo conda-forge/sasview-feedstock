@@ -13,8 +13,7 @@ source:
 
 build:
   number: 0
-  # osx-arm64: pyausaxs needs libausaxs, which is not yet built for osx-arm64
-  skip: true  # [py<312 or (osx and arm64)]
+  skip: true  # [py<312]
   # Declared so conda-build writes a relocatable launcher; pip's Windows .exe
   # hard-codes the build prefix's python.exe.
   entry_points:
