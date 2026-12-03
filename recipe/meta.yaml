@@ -1,5 +1,5 @@
 {% set name = "sasview" %}
-{% set version = "6.0.0" %}
+{% set version = "6.2.1" %}
 
 package:
   name: {{ name|lower }}
@@ -7,13 +7,17 @@ package:
 
 source:
   url: https://github.com/SasView/{{ name }}/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 66fd3362be5577b0eb6050b528dfe44cd415c7cf69702987fe80d3afe79d6d3c
+  sha256: 3e646567886f0d8877058f1119476cc13be40fe306fb604b778e071612a5eeb1
+  patches:
+    - patches/0001-drop-tccbox-requirement.patch
 
 build:
-  number: 2
-  skip: true  # [py<36 or py>=312 or (osx and arm64)]
+  number: 0
+  skip: true  # [py<312]
+  # Declared so conda-build writes a relocatable launcher; pip's Windows .exe
+  # hard-codes the build prefix's python.exe.
   entry_points:
-    - sasview = sas.qtgui.MainWindow.MainWindow:run_sasview
+    - sasview = sas.cli:main
 
 requirements:
   build:
@@ -26,48 +30,70 @@ requirements:
   host:
     - python
     - pip
-    - numpy <2
-    - pyside6 ==6.4
-    - scipy <1.14
-    - requests
-    - setuptools
+    # build backend and hooks
+    - hatchling
+    - hatch-build-scripts
+    - hatch-requirements-txt
+    - hatch-sphinx
+    - hatch-vcs
+    - sphinx
+    # imported while generating the UI files and the bundled documentation
+    - bumps
+    - dominate
+    - html2text
+    - matplotlib-base
+    - numpy
+    - packaging
+    - periodictable
+    - pyopengl
+    - pyside6
+    - qtconsole
+    - sasdata
+    - sasmodels
+    - scipy
+    - superqt
+    - twisted
+    - uncertainties
   run:
     - python
     - bumps
-    - dataclasses
-    - appdirs
     - cffi
     - docutils
     - dominate
     - h5py
     - html2text
     - html5lib
-    - importlib-resources
     - ipython
     - jsonschema
     - lxml
     - mako
     - matplotlib
     - numba
+    - numpy
+    - packaging
     - periodictable
+    - platformdirs
+    - pyausaxs
     - pybind11
     - pylint
+    - pyopencl
     - pyopengl
     - pyparsing
-    - pytest
-    - pytest-mock
     - pytools
+    - pywin32  # [win]
     - qtconsole
-    - six
-    - sphinx
+    - requests
+    - sasdata
+    - sasmodels
+    - scipy
+    - siphash24
     - superqt
     - twisted
     - uncertainties
-    - unittest-xml-reporting
-    - xhtml2pdf >=0.2.16
-    - {{ pin_compatible('numpy',max_pin='x.x') }}
-    - {{ pin_compatible('scipy',max_pin='x.x') }}
-    - {{ pin_compatible('PySide6',max_pin='x.x') }}
+    - xhtml2pdf
+    - zope
+    - {{ pin_compatible('pyside6', max_pin='x.x') }}
+
 test:
   requires:
     - pip
@@ -75,9 +101,11 @@ test:
     - sas.sasview
     - sas.qtgui
     - sas.qtgui.MainWindow
+    - sas.sascalc.calculator.ausaxs.ausaxs_sans_debye
   commands:
     - pip check
     - which sasview  # [not win]
+    - sasview -V
 
 about:
   home: https://github.com/SasView/sasview
