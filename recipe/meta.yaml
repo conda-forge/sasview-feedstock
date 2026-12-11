@@ -7,12 +7,12 @@ package:
 
 source:
   url: https://github.com/SasView/{{ name }}/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 3e646567886f0d8877058f1119476cc13be40fe306fb604b778e071612a5eeb1
+  sha256: 751a510695b5624c7523e5907d33c82ee6249ffda64e2c7dc35def9d6efd7441
   patches:
     - patches/0001-drop-tccbox-requirement.patch
 
 build:
-  number: 1
+  number: 2
   skip: true  # [py<312]
   # Declared so conda-build writes a relocatable launcher; pip's Windows .exe
   # hard-codes the build prefix's python.exe.
