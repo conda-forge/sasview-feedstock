@@ -1,5 +1,5 @@
 {% set name = "sasview" %}
-{% set version = "6.2.1" %}
+{% set version = "6.2.1.post2" %}
 
 package:
   name: {{ name|lower }}
@@ -7,12 +7,12 @@ package:
 
 source:
   url: https://github.com/SasView/{{ name }}/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 751a510695b5624c7523e5907d33c82ee6249ffda64e2c7dc35def9d6efd7441
+  sha256: f7989a761f235ba04d90e27f747eea6e06b9c3e2fecc2333ceb663114fc7a01a
   patches:
     - patches/0001-drop-tccbox-requirement.patch
 
 build:
-  number: 2
+  number: 0
   skip: true  # [py<312]
   # Declared so conda-build writes a relocatable launcher; pip's Windows .exe
   # hard-codes the build prefix's python.exe.
